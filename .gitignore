@@ -1,0 +1,12 @@
+# Fichiers d'information
+data/accounts.csv
+# Environnement virtuel Python
+venv*/
+.venv/
+# Cache de configuration VS Code
+.vscode/
+# Fichiers de cache Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
