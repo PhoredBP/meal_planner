@@ -1,0 +1,7 @@
+id,nom,type_repas,proteine_principale,type_proteine,feculent_principal,legume_principal,cuisine,est_vegetarien,temps_prep_min,substituable
+1,Saumon rôti pommes de terre haricots verts,composee,saumon,poisson,pomme de terre,haricots verts,française,False,35,True
+2,Poulet curry riz,composee,poulet,volaille,riz,poivron,indienne,False,40,True
+3,Spaghetti carbonara,plat_unique,lardons,porc,pâtes,,italienne,False,25,False
+4,Dal de lentilles riz,composee,lentilles,legumineuse,riz,épinards,indienne,True,35,True
+5,Cabillaud boulgour courgettes,composee,cabillaud,poisson,boulgour,courgette,méditerranéenne,False,30,True
+6,Omelette champignons pommes de terre,composee,oeuf,oeuf,pomme de terre,champignons,française,True,20,True

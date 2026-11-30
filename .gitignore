@@ -1,4 +1,5 @@
 # Fichiers d'information
+data/raw/
 data/accounts.csv
 # Environnement virtuel Python
 venv*/
