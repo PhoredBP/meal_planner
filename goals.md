@@ -23,33 +23,53 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 - [x] Fichiers README, objectifs et journal
 - [x] Numéro de semaine dans le titre du menu
 - [x] Code découpé en fichiers (connexion, page, générateur)
-- [ ] Pages restantes du menu en version vide (aperçu mensuel, explorer, favoris)
+- [x] Pages restantes du menu en version vide (aperçu mensuel, explorer, favoris)
 
 ### Phase 2: Générateur de menus
 - [x] Fichier de plats de test (`dish_examples.csv`)
-- [x] Générateur aléatoire avec règles simples
-- [ ] Compléter à environ 30 plats, avec assez de poisson, de volaille et de végétarien
-- [ ] Tester et ajuster les règles (notebook de test)
-- [ ] Ajouter d'autres règles (cuisine, temps de préparation, viande rouge)
+- [x] Générateur aléatoire
+- [x] Compléter à environ 30 plats, avec assez de poisson, de volaille et de végétarien
+- [x] Règle : plats rapides pour la pause déjeuner (filtre sur temps_prep_min, seuil réglable)
+- [x] Menu modifiable : échanger deux jours manuellement après la génération
+- [x] Règle des quotas : 2 légumineuses, 1 volaille, 2 plats libres de types différents (poisson, viande rouge, porc)
+- [x] Séparer temps de préparation et temps de cuisson
+- [ ] Les échanges de jours sont perdus quand on régénère le menu (à gérer avec la sauvegarde)
 
-### Phase 3: Données nutritionnelles
-- [x] Notebook `01_ingredients` créé, tableau provisoire chargé
+### Phase 3: Plats, recettes et amélioration du menu
+- [x] Séparer temps de préparation et temps de cuisson (`temps_prep_min`, `temps_cuisson_min`)
+- [ ] Remplacer les plats d'exemple par mes vrais plats et recettes
+- [ ] Varier les plats: plusieurs viandes, poissons et légumineuses (plat végétarien)
+- [ ] Colonne `peut_cuire_en_autonomie` et modes par jour (rapide / préparé à l'avance)
+- [ ] Substituables: changer l'accompagnement d'un plat (riz, légumineuses...) ou les légumes
+- [ ] Menu scrollable (à préciser)
+- [ ] Rendre l'échange de jours plus moderne
+- [ ] Règle sur la cuisine: éviter 2 plats de la même cuisine dans la semaine
+- [ ] Tests automatiques du générateur (pytest): 2 légumineuses, 1 volaille, 2 plats libres de types différents
+
+### Phase 4: Sauvegarde et historique
+- [ ] Sauvegarder les menus comme des copies figées (copier les éléments, ne pas seulement référencer)
+- [ ] Sauvegarder le menu final, après les échanges de jours (aujourd'hui, les échanges sont perdus quand on régénère)
+- [ ] Page d'historique des menus
+- [ ] Favoris: recettes et menus sauvegardés
+- [ ] Explorer: recettes filtrées par végétarien / viande / poisson
+
+### Phase 5: Statistiques et nutrition
+- [ ] Aperçu mensuel: statistiques simples (types de protéines, types de féculents, % de légumes)
+
 - [ ] Table `ingredients`, environ 30 lignes, valeurs de la table Ciqual
 - [ ] Table de liaison plats / ingrédients avec les grammes
 - [ ] Charger les données dans SQLite
 - [ ] Requête: calculer les calories et macros d'un plat
+- [ ] Statistiques mensuelles sous forme d'agrégations SQL (dont la nutrition)
 
-### Phase 4: Historique et statistiques
-- [ ] Sauvegarder les menus générés comme des copies figées (copier les éléments, ne pas seulement référencer)
-- [ ] Statistiques mensuelles sous forme d'agrégations SQL
-- [ ] Page d'historique des menus
-
-### Phase 5: Finitions
-- [ ] Explorer et Favoris
+### Phase 6: Finitions
+- [ ] Ciquals 2025 téléchargée
+- [ ] Remplir l'accueil (Menu, Aperçu mensuel, Explorer... etc.)
 - [ ] Profil utilisateur
-- [ ] Mots de passe hachés (bcrypt)
-- [ ] Captures d'écran dans le README
+- [ ] Mots de passe hachés (bcrypt), à faire avant tout déploiement
 - [ ] Renommer les fichiers de données en français (`comptes.csv`, `exemples_plats.csv`)
+- [ ] Captures d'écran dans le README
+- [ ] Déployer l'app (Streamlit Community Cloud)
 
 ## Décisions
 - Code, colonnes, notes et documentation en français, identifiants sans accents.

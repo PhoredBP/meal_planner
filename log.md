@@ -21,19 +21,23 @@ Notes brutes, entrée la plus récente en bas. Chaque entrée: ce que j'ai fait,
 - Dossier `notebooks/` déplacé hors de `data/`, à la racine du projet.
 - Installation de `ipykernel`, `xlrd` et `openpyxl`, `requirements.txt` mis à jour avec `pip freeze`.
 - Création du fichier de plats de test (`dish_examples.csv`), un plat complet par ligne.
-- App découpée en fichiers: `app.py` (point d'entrée), `src/access_securite.py` (connexion), `src/page_semaine.py` (écran) et `src/semaine_generateur.py` (logique).
+- App découpée en fichiers: `app.py` (point d'entrée), `src/access_securite.py` (connexion), `src/page_semaine.py` (écran) et `src/generateur_semaine.py` (logique).
 - Premier générateur de menu aléatoire, du lundi au vendredi, avec des règles (pas deux fois la même protéine de suite, au moins deux poissons, au moins un plat végétarien).
 - Règle de mot de passe: aucun espace autorisé.
 - Bugs corrigés pendant le renommage: clé de session qui ne correspondait pas, `==` au lieu de `=` à la déconnexion, noms de colonnes et de fonctions incohérents entre les fichiers.
 
 **Décisions**
 - Convention de langue: code, colonnes, notes et documentation en français, identifiants sans accents. Les noms de bibliothèques restent en anglais.
-- V1: une ligne = un plat complet, tirage au hasard sous contraintes. Les échanges de composants (riz contre quinoa) viennent en V2, grâce à la colonne `substituable`.
+- V1: premier générateur de menu aléatoire, du lundi au vendredi: 5 plats différents tirés complètement au hasard.. Les échanges de composants (riz contre quinoa) viennent en V2, grâce à la colonne `substituable`.
 - Pas de sauvegarde des menus pour l'instant, le menu vit dans `st.session_state` le temps de la session.
 - Les chemins dans les notebooks utilisent `../data/`, ceux de l'app utilisent `data/` car Streamlit s'exécute depuis la racine.
 
 **Suite**
-- Télécharger la table Ciqual dans `data/raw/` dès que le site est de retour, puis remplacer les valeurs approximatives.
 - Compléter `dish_examples.csv` jusqu'à environ 30 plats, avec assez de plats de poisson pour la règle.
 - Tester le générateur une vingtaine de fois dans `notebooks/02_generateur_menu.ipynb` et ajuster les règles.
 - Ajouter les pages vides (aperçu mensuel, explorer, favoris).
+
+## 2026-12-01
+
+**Fait**
+- Téléchargé la table Ciqual des valeurs nutritionels 2025.
