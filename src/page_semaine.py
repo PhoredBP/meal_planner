@@ -24,6 +24,23 @@ def afficher_menu_semaine():
 
     menu = st.session_state["menu_semaine"]
 
+# %% Échange de deux jours
+    with st.expander("Échanger deux jours"):
+        col_a, col_b, col_bouton = st.columns([2, 2, 1])
+        jour_a = col_a.selectbox("Jour A", JOURS, index=0, key="echange_jour_a")
+        jour_b = col_b.selectbox("Jour B", JOURS, index=1, key="echange_jour_b")
+        # Le bouton est aligné avec les deux listes grâce à ce petit espace vide
+        col_bouton.write("")
+        if col_bouton.button("Échanger"):
+            if jour_a == jour_b:
+                st.warning("Choisis deux jours différents.")
+            else:
+                ordre = list(range(len(menu)))
+                i, j = JOURS.index(jour_a), JOURS.index(jour_b)
+                ordre[i], ordre[j] = ordre[j], ordre[i]
+                menu = menu.iloc[ordre].reset_index(drop=True)
+                st.session_state["menu_semaine"] = menu
+
     # %% Affichage: une ligne par jour
     for jour, (_, recette) in zip(JOURS, menu.iterrows()):
         with st.container(border=True):
@@ -34,6 +51,5 @@ def afficher_menu_semaine():
             composants = [
                 recette[colonne]
                 for colonne in ["proteine_principale", "feculent_principal", "legume_principal"]
-                if pd.notna(recette[colonne])
-            ]
+                if pd.notna(recette[colonne]) and recette[colonne] != "aucun"            ]
             col_details.caption(" + ".join(composants))

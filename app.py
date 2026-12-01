@@ -3,6 +3,9 @@ from streamlit_option_menu import option_menu
 
 from src.access_securite import exiger_connexion, barre_utilisateur
 from src.page_semaine import afficher_menu_semaine
+from src.page_apercu_mensuel import afficher_apercu_mensuel
+from src.page_explorer import afficher_explorer
+from src.page_favoris import afficher_favoris
 
 # %% Connexion: tout ce qui suit n'est visible que si l'utilisateur est connecté
 exiger_connexion()
@@ -14,8 +17,8 @@ barre_utilisateur()
 with st.sidebar:
     page_choisie = option_menu(
         menu_title="Menu principal",
-        options=["Accueil", "Menu de la semaine"],
-        icons=["house", "calendar"],
+        options=["Accueil", "Menu de la semaine", "Aperçu mensuel", "Explorer", "Favoris"],
+        icons=["house", "calendar", "bar-chart", "search", "heart"],
         default_index=0
     )
 
@@ -25,3 +28,9 @@ if page_choisie == "Accueil":
     st.write("Ce contenu est uniquement accessible aux utilisateurs authentifiés")
 elif page_choisie == "Menu de la semaine":
     afficher_menu_semaine()
+elif page_choisie == "Aperçu mensuel":
+    afficher_apercu_mensuel()
+elif page_choisie == "Explorer":
+    afficher_explorer()
+elif page_choisie == "Favoris":
+    afficher_favoris()
