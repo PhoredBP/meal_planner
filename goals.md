@@ -33,18 +33,22 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 - [x] Menu modifiable : échanger deux jours manuellement après la génération
 - [x] Règle des quotas : 2 légumineuses, 1 volaille, 2 plats libres de types différents (poisson, viande rouge, porc)
 - [x] Séparer temps de préparation et temps de cuisson
-- [ ] Les échanges de jours sont perdus quand on régénère le menu (à gérer avec la sauvegarde)
+- [x] Recommandation par saison : table `legumes_saison.csv` (un légume peut avoir plusieurs saisons à True, ce qui gère les transitions).   Un plat est de saison si tous ses légumes le sont à la saison du jour ; plats sans légume = toute l'année
+- [ ] Creer un .csv avec des plats saisonals, comme raclette l'hiver, tataki thon l'ete...
 
 ### Phase 3: Plats, recettes et amélioration du menu
 - [x] Séparer temps de préparation et temps de cuisson (`temps_prep_min`, `temps_cuisson_min`)
-- [ ] Remplacer les plats d'exemple par mes vrais plats et recettes
-- [ ] Varier les plats: plusieurs viandes, poissons et légumineuses (plat végétarien)
-- [ ] Colonne `peut_cuire_en_autonomie` et modes par jour (rapide / préparé à l'avance)
+- [x] Remplacer les plats d'exemple par mes vrais plats et recettes
+- [x] Varier les plats: plusieurs viandes, poissons et légumineuses (plat végétarien)
+- [x] Tests automatiques du générateur (pytest): 2 vegetariens, 1 volaille, 1 mer et 1 viande rouge
+- [x] Dans le generateur configurer les plats rapides sont les plats de prep <= 15min prep.
+- [ ] Plats à base + garnitures (ex. risotto) : table de garnitures, protéine modifiable par la personne
+- [ ] Suggérer un accompagnement (salade composée) quand un plat n'a pas de légume (`legume_principal = aucun & legume_secondaire = aucun`), à partir d'une table `accompagnements.csv`
+- [ ] Colonne `peut_cuire_en_autonomie` ou `preparer_a_l'avance` 
 - [ ] Substituables: changer l'accompagnement d'un plat (riz, légumineuses...) ou les légumes
 - [ ] Menu scrollable (à préciser)
 - [ ] Rendre l'échange de jours plus moderne
-- [ ] Règle sur la cuisine: éviter 2 plats de la même cuisine dans la semaine
-- [ ] Tests automatiques du générateur (pytest): 2 légumineuses, 1 volaille, 2 plats libres de types différents
+
 
 ### Phase 4: Sauvegarde et historique
 - [ ] Sauvegarder les menus comme des copies figées (copier les éléments, ne pas seulement référencer)
@@ -55,7 +59,6 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 
 ### Phase 5: Statistiques et nutrition
 - [ ] Aperçu mensuel: statistiques simples (types de protéines, types de féculents, % de légumes)
-
 - [ ] Table `ingredients`, environ 30 lignes, valeurs de la table Ciqual
 - [ ] Table de liaison plats / ingrédients avec les grammes
 - [ ] Charger les données dans SQLite
@@ -70,6 +73,12 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 - [ ] Renommer les fichiers de données en français (`comptes.csv`, `exemples_plats.csv`)
 - [ ] Captures d'écran dans le README
 - [ ] Déployer l'app (Streamlit Community Cloud)
+- [ ] Option de changer la composition du menu. (EX.: 1 viande rouge toutes les deux semaines, pas de poisson, min 3 plats vege...)
+- [ ] Plats à base + garnitures (ex. risotto) : table de garnitures par saison et type de protéine, protéine modifiable par la personne
+
+### Phase 7: +++
+- [ ] Une fois les recettes ont des quantités et ingredients ajouter une option liste d'achats et l'ajoute automatique des ingredients qu'on aurait besoin pour le menu de la semaine
+- [ ] Different themes selon saisson, possible de les retirer si ça peut bouger les pcs ou phones (ex.: neige qui tombe)
 
 ## Décisions
 - Code, colonnes, notes et documentation en français, identifiants sans accents.

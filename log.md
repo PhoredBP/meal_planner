@@ -32,11 +32,6 @@ Notes brutes, entrée la plus récente en bas. Chaque entrée: ce que j'ai fait,
 - Pas de sauvegarde des menus pour l'instant, le menu vit dans `st.session_state` le temps de la session.
 - Les chemins dans les notebooks utilisent `../data/`, ceux de l'app utilisent `data/` car Streamlit s'exécute depuis la racine.
 
-**Suite**
-- Compléter `dish_examples.csv` jusqu'à environ 30 plats, avec assez de plats de poisson pour la règle.
-- Tester le générateur une vingtaine de fois dans `notebooks/02_generateur_menu.ipynb` et ajuster les règles.
-- Ajouter les pages vides (aperçu mensuel, explorer, favoris).
-
 ## 2026-12-01
 
 **Fait**
@@ -63,7 +58,64 @@ Notes brutes, entrée la plus récente en bas. Chaque entrée: ce que j'ai fait,
 - Les 2 plats libres peuvent ne contenir aucun poisson (environ 1 menu sur 3).
 - `nb_jours` n'est plus utilisé dans `generer_semaine` (les quotas supposent 5 jours), il reste pour ne pas casser `page_semaine.py`.
 
+## 2026-12-03
+
+**Fait**
+- Préparation d'un fichier de 8 vrais plats au format de `dish_examples.csv`, avec de nouvelles colonnes : `legume_secondaire`, quatre booléens de saison (`printemps`, `ete`, `automne`, `hiver`) et `est_vegetarien` en dernier.
+- Ids des vrais plats à partir de 1.
+- Colonne `sauce` retirée de `plats.csv` : elle ira dans la table des ingrédients.
+- Grace au changement des viande_rouge on aurait toujous 1 viande rouge et 1 poisson par semaine.
+
+**Décisions**
+- Le porc est classé en `viande_rouge`. Les deux plats libres de la semaine sont donc toujours 1 poisson + 1 viande rouge. Les stats se font par `type_proteine`, et `proteine_principale` garde le détail.
+- Une colonne dans `plats.csv` doit servir au générateur, aux filtres ou aux stats. Le reste va dans les tables de recette.
+- Saison : quatre colonnes booléennes. Une ligne = une version du plat (par exemple, bourguignon aux champignons et bourguignon aux carottes seraient deux lignes).
+- Mode "rapide" : calculé par le générateur (`temps_prep_min <= 15`), sans colonne. Mode "préparé à l'avance" : choix de la personne pour un jour donné, donc dans l'app. Une colonne booléenne sur le plat ne sera ajoutée que le jour où ce mode sera codé.
+- Accompagnement : une salade est ajoutée automatiquement si `legume_principal` et `legume_secondaire` valent `aucun`, plus une case facultative par jour. Il est stocké dans le DataFrame du menu, pour suivre le plat lors des échanges de jours.
+- Les recettes (ingrédients en grammes par portion, étapes) iront dans des tables séparées liées par `id`. Les sources seront décidées plus tard.
+
+**Limites connues**
+- Le générateur n'a pas encore été adapté : il tire encore parmi `poisson`, `viande_rouge` et `porc`. Dans les exemples, `porc` doit devenir `viande_rouge`, sinon ces plats ne sortent jamais.
+- Les exemples n'ont pas les colonnes de saison.
+- La shakshuka (`oeuf`) ne sort pas dans les menus, car les quotas n'ont pas de type `oeuf`.
+- Les échanges de jours sont perdus quand on régénère le menu.
+
+## 2026-12-04
+
+**Decisions**
+- Abandon de dish_examples.csv et creacion plats.csv des 20 plats qu'on mange habituellement.
+- Creneau mer pour incluire des crustaces avec les poissons et vegetariens pour inclure legumineuses, oeufs et fromages.
+- Type_repas vaut maintenant plat_composee / plat_unique et elimination de la colonne sustituable a cause d'etre redundante.
+- Un seul `plats.csv`, filtré par `type_proteine`, plutôt qu'un fichier par type. Le passage à SQLite remplacera le CSV, pas l'inverse.
+- `crustace` est une valeur de `type_proteine`, et le poulpe est classé en `poisson`. Le créneau « mer » accepte les deux.
+- Créneau végétarien en version simple : un menu peut n'avoir aucune légumineuse (par exemple shakshuka + cake). Une règle plus stricte reste possible.
+
+## 2026-12-06
+
+**Fait**
+- Nouveau fichier `src/saisons.py` : `saison_du_jour()`, `charger_saisons()`, `filtrer_de_saison()`. `generer_semaine()` accepte un paramètre `saison`.
+- Tables `data/legumes_saison.csv` et `data/fruits_saison.csv` (source : balicco.fr).
+- La page du menu affiche la saison (icône + nom) et la date.
+- Test des 1000 menus validé pour le créneau « mer ».
+
+**Décisions**
+- Une colonne de `plats.csv` doit servir au générateur, aux filtres ou aux stats. La sauce va dans les ingrédients. `substituable` est redondante avec `type_repas` (`plat_composee` = substituable) et est retirée.
+- Saison : tables de légumes et de fruits à la place de quatre booléens par plat. Une saison vaut `True` si le produit est disponible au moins un mois de cette saison, ce qui gère les transitions.
+- Saison du jour à dates fixes : printemps le 21/03, été le 21/06, automne le 22/09, hiver le 21/12. Un plat est de saison si tous ses légumes (principal et secondaire) le sont. Un plat sans légume (`aucun`) est de saison toute l'année.
+- Une ligne = une version du plat (par exemple « Risotto aux gambas » sera une ligne à part).
+- Mode « rapide » calculé par le générateur (`temps_prep_min <= 15`). Le mode « préparé à l'avance » sera un choix par jour dans l'app, avec une colonne seulement quand il sera codé.
+- Recettes : tables `plats_ingredients.csv` (grammes par portion) et `plats_etapes.csv`, liées par `id`. Les sources et le droit d'auteur seront décidés plus tard.
+- Accompagnement : salade automatique si le plat n'a aucun légume, case facultative sinon, stockée dans le DataFrame du menu pour suivre le plat lors des échanges.
+
+**Limites connues**
+- Un plat sans légume saisonnier est recommandé toute l'année (une tartiflette d'été, par exemple).
+- Valeurs de la source à revoir : champignon (toute l'année), tomate (printemps), avocat (printemps et automne), citron (à passer toute l'année).
+- Le risotto (25 min de préparation) ne sort jamais.
+- Les échanges de jours sont perdus quand on régénère le menu. `nb_jours` est inutilisé.
+
 **Suite**
-- Remplacer les plats d'exemple par mes vrais plats et recettes (avec leurs temps de préparation et de cuisson).
-- Ajouter `peut_cuire_en_autonomie` et des modes par jour (rapide / préparé à l'avance).
-- Menu scrollable, accompagnements échangeables, sauvegarde des menus.
+- Tests `pytest` du générateur (quotas, doublons, filtre de saison) et mise à jour des tests du notebook.
+- Plus de plats, surtout d'été et avec des crustacés, pour que chaque saison ait des choix.
+- Accompagnements automatiques et facultatifs.
+- Sauvegarde des menus (Phase 4), recettes et page Explorer.
+- Accompagnements (automatiques et facultatifs) et échange des accompagnements.
