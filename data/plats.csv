@@ -1,0 +1,21 @@
+id,nom,type_repas,proteine_principale,type_proteine,feculent_principal,legume_principal,legume_secondaire,cuisine,temps_prep_min,temps_cuisson_min,est_vegetarien
+1,Congre sauté et patates roties,plat_composee,congre,poisson,pomme de terre,patate douce,aucun,internationale,10,15,False
+2,Poke bowl au saumon,plat_unique,saumon,poisson,riz,avocat,mangue,hawaienne,15,0,False
+3,Poulet teriyaki et riz,plat_composee,poulet,volaille,riz,brocoli,aucun,japonaise,10,15,False
+4,Boeuf bourguignon,plat_unique,boeuf,viande_rouge,pomme de terre,carotte,champignon,francaise,20,130,false
+5,Carbonara,plat_unique,lardons,viande_rouge,pates,aucun,aucun,italienne,5,15,False
+6,Shakshuka,plat_unique,oeuf,oeuf,pain,tomate,poivron,maghrebine,10,20,True
+7,Dahl de lentilles corail,plat_unique,lentilles,legumineuse,riz basmati,epinard,aucun,indienne,10,20,True
+8,Curry de pois chiches coco,plat_unique,pois chiches,legumineuse,pomme de terre,aucun,aucun,indienne,10,25,True
+9,Cake potimarron et feta,plat_unique,feta,fromage,aucun,potimarron,aucun,grecque,15,90,True
+10,Cake courgette et feta,plat_unique,feta,fromage,aucun,courgette,aucun,grecque,15,90,True
+11,Flan de pois chiches,plat_unique,pois chiches,legumineuse,aucun,aucun,aucun,algerienne,10,30,True
+12,Risotto de champignons,plat_unique,parmesan,fromage,riz arborio,champignon,aucun,italienne,25,0,True
+13,Soupe de nouilles à la cacahuète et tofu mariné,plat_unique,tofu,legumineuse,nouilles de riz,brocoli,carotte,asiatique,15,15,True
+14,Curry coco poulet et champignons,plat_composee,poulet,volaille,riz,champignon,aucun,thailandaise,10,20,False
+15,Hampe de boeuf au poivre sichuan,plat_composee,boeuf,viande_rouge,riz,aucun,aucun,chinoise,10,10,False
+16,Lentilles au chorizo,plat_composee,chorizo,viande_rouge,pomme de terre,carotte,aucun,espagnole,15,30,False
+17,Salade de pates au thon,plat_composee,thon,poisson,pates,carotte,olive,mediterraneenne,15,10,False
+18,Nouilles d'oeuf poulet et bouillon miso,plat_composee,poulet,volaille,nouilles d'oeuf,aucun,aucun,japonaise,10,15,False
+19,Spaghetti bolognese,plat_composee,viande hachee,viande_rouge,pates,tomate,aucun,italienne,10,30,False
+20,Saumon grillé sauce vierge et choux de bruxelle,plat_composee,saumon,poisson,riz,choux de bruxelle,aucun,francaise,15,15,False

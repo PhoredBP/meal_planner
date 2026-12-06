@@ -1,0 +1,51 @@
+legume,printemps,ete,automne,hiver
+ail,True,True,True,True
+artichaut,True,True,False,True
+asperge,True,True,False,False
+aubergine,True,True,True,False
+avocat,True,False,True,False
+betterave,True,True,True,True
+blette,True,True,True,True
+brocoli,True,False,True,True
+carotte,True,True,True,True
+celeri,True,False,True,True
+celeri rave,True,False,True,True
+cepe,False,True,True,False
+champignon,True,True,True,True
+chou,True,False,True,True
+chou kale,True,False,True,True
+chou-fleur,True,False,True,True
+choux de bruxelle,True,False,True,True
+concombre,True,True,True,False
+courge,False,False,True,True
+courgette,True,True,True,False
+cresson,True,False,True,True
+echalote,True,True,True,True
+endive,True,False,True,True
+epinard,True,False,True,True
+fenouil,True,False,True,True
+feve,True,True,False,False
+haricot vert,False,True,True,False
+laitue,True,True,True,True
+mache,True,False,True,True
+morille,True,False,False,False
+navet,True,False,True,True
+oignon,True,True,True,True
+olive,True,True,True,True
+panais,True,False,True,True
+patate douce,True,False,True,True
+persil,True,True,True,False
+petit pois,True,True,False,False
+pissenlit,True,False,True,True
+poireau,True,False,True,True
+poivron,True,True,False,False
+pomme de terre,True,False,True,True
+potimarron,False,False,True,True
+potiron,False,False,True,True
+radis rose,True,True,False,False
+radis noire,False,False,True,True
+radis daikon,False,False,True,True
+rutabaga,True,False,True,True
+salade,True,True,True,True
+tomate,True,True,False,False
+topinambour,True,False,True,True
