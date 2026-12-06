@@ -6,6 +6,7 @@ from src.page_semaine import afficher_menu_semaine
 from src.page_apercu_mensuel import afficher_apercu_mensuel
 from src.page_explorer import afficher_explorer
 from src.page_favoris import afficher_favoris
+from src.saisons import saison_du_jour, AFFICHAGE_SAISON
 
 # %% Connexion: tout ce qui suit n'est visible que si l'utilisateur est connecté
 exiger_connexion()
@@ -21,6 +22,8 @@ with st.sidebar:
         icons=["house", "calendar", "bar-chart", "search", "heart"],
         default_index=0
     )
+    icone, nom_saison = AFFICHAGE_SAISON[saison_du_jour()]
+    st.markdown(f"### {icone} {nom_saison}")
 
 # %% Affichage de la page choisie
 if page_choisie == "Accueil":

@@ -3,16 +3,19 @@ import pandas as pd
 import streamlit as st
 
 from src.generateur_semaine import charger_recettes, generer_semaine
+from src.saisons import saison_du_jour
 
 JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"]
 
 
 # %% Page: Menu de la semaine
 def afficher_menu_semaine():
-    numero_semaine = datetime.date.today().isocalendar().week
+        
+    aujourdhui = datetime.date.today()
+    saison = saison_du_jour(aujourdhui)
+    numero_semaine = aujourdhui.isocalendar().week
     st.title(f"Menu pour la semaine {numero_semaine}")
-
-    recettes = charger_recettes()
+    st.subheader(aujourdhui.strftime("%d/%m/%Y"))
 
     # On garde le menu en mémoire: sinon il serait régénéré à chaque clic dans l'app.
     if st.button("Générer un nouveau menu") or "menu_semaine" not in st.session_state:
@@ -39,7 +42,7 @@ def afficher_menu_semaine():
                 i, j = JOURS.index(jour_a), JOURS.index(jour_b)
                 ordre[i], ordre[j] = ordre[j], ordre[i]
                 menu = menu.iloc[ordre].reset_index(drop=True)
-                st.session_state["menu_semaine"] = menu
+                st.session_state["menu_semaine"] = generer_semaine(recettes, nb_jours=len(JOURS), saison=saison)
 
     # %% Affichage: une ligne par jour
     for jour, (_, recette) in zip(JOURS, menu.iterrows()):
