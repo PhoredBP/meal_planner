@@ -126,3 +126,15 @@ def test_vrai_csv_permet_de_generer_un_menu():
     menu = generer_semaine(charger_recettes())
     assert len(menu) == 5
     assert menu["id"].is_unique
+
+def test_meme_graine_donne_le_meme_menu():
+    recettes = _faire_plats()
+    a = generer_semaine(recettes, graine=202650)
+    b = generer_semaine(recettes, graine=202650)
+    assert list(a["id"]) == list(b["id"])
+
+
+def test_graines_differentes_donnent_des_menus_differents():
+    recettes = _faire_plats()
+    menus = {tuple(generer_semaine(recettes, graine=g)["id"]) for g in range(20)}
+    assert len(menus) > 1

@@ -1,6 +1,7 @@
 # Fichiers d'information
 data/raw/
 data/accounts.csv
+data/menus_sauvegardes.csv
 # Environnement virtuel Python
 venv*/
 .venv/

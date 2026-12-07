@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 from src.saisons import filtrer_de_saison
 
@@ -11,11 +12,14 @@ def charger_recettes():
 
 
 # %% Générateur de menu hebdomadaire
-def generer_semaine(recettes, nb_jours=5, temps_prep_max=15, saison=None):
+def generer_semaine(recettes, nb_jours=5, temps_prep_max=15, saison=None, graine=None):
     """Menu de 5 jours : 2 plats végétariens, 1 volaille, 1 poisson ou crustacé et
     1 viande rouge (le porc est classé en viande rouge). Aucun plat répété.
-    Seuls les plats dont la préparation dure au plus temps_prep_max minutes sont retenus."""
-    
+    Seuls les plats dont la préparation dure au plus temps_prep_max minutes sont retenus.
+    Graine : entier qui rend le tirage reproductible (même graine = même menu). None = tirage aléatoire"""
+
+    rng = np.random.default_rng(graine)
+
     # Une cellule vide donnerait une erreur peu claire : on la signale avec le nom du plat
     vides = recettes[recettes["type_proteine"].isna()]
     if not vides.empty:
@@ -46,10 +50,10 @@ def generer_semaine(recettes, nb_jours=5, temps_prep_max=15, saison=None):
         raise ValueError("Il faut au moins 1 plat de viande rouge rapide.")
 
     menu = pd.concat([
-        vegetariens.sample(2),
-        volailles.sample(1),
-        mer.sample(1),
-        viandes_rouges.sample(1),
+        vegetariens.sample(2, random_state=rng),
+        volailles.sample(1, random_state=rng),
+        mer.sample(1, random_state=rng),
+        viandes_rouges.sample(1, random_state=rng),
     ])
     # On mélange l'ordre des jours, sinon les légumineuses seraient toujours lundi et mardi
-    return menu.sample(frac=1).reset_index(drop=True)
+    return menu.sample(frac=1, random_state=rng).reset_index(drop=True)

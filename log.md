@@ -119,3 +119,33 @@ Notes brutes, entrée la plus récente en bas. Chaque entrée: ce que j'ai fait,
 - Accompagnements automatiques et facultatifs.
 - Sauvegarde des menus (Phase 4), recettes et page Explorer.
 - Accompagnements (automatiques et facultatifs) et échange des accompagnements.
+
+## 2026-12-07
+
+**Fait**
+- Tests `pytest` (dossier `tests/`, lancés avec `python -m pytest`) : `test_saisons.py`, `test_generateur.py` et `test_sauvegarde_menus.py`, 42 tests au vert. `pytest==9.2.0` ajouté à `requirements.txt`.
+- Corrections dans `page_semaine.py` : les recettes sont chargées dans la fonction, la saison est passée au générateur, l'échange de jours sauvegarde le menu échangé au lieu de tirer un nouveau menu.
+- Menu stable par semaine : `generer_semaine()` accepte une `graine` (générateur `np.random.default_rng`), et la page utilise `annee_iso * 100 + semaine`. Le menu change donc tout seul à chaque semaine ISO. Le bouton « Générer un nouveau menu » reste un tirage libre.
+- Nouveau fichier `src/sauvegarde_menus.py` (`charger_menu`, `sauvegarder_menu`) et bouton « Sauvegarder ce menu ». Les menus sont écrits dans `data/menus_sauvegardes.csv` (ligne ajoutée au `.gitignore`).
+- La déconnexion vide aussi le menu en mémoire, pour qu'une autre personne ne voie pas le menu de la précédente.
+- Bugs corrigés : `random_state=rng` oublié sur quatre `.sample()` (le test de graine l'a détecté), fautes de frappe (`reset_ex`, `sauvagarde_menus.py`).
+
+**Décisions**
+- Un menu sauvegardé par (utilisateur, année ISO, semaine) : la nouvelle sauvegarde écrase l'ancienne.
+- Copie figée : toutes les colonnes du plat sont enregistrées, pas seulement l'`id`. Modifier `plats.csv` ne change pas les anciens menus.
+- Le menu affiché est un brouillon tant qu'on n'a pas cliqué sur « Sauvegarder ce menu ». Au chargement : menu sauvegardé s'il existe, sinon tirage avec la graine de la semaine.
+- Les tests de sauvegarde utilisent un fichier temporaire (`tmp_path`) pour ne jamais toucher aux vraies données.
+- Après une modification dans `src/`, relancer `streamlit run app.py` si le comportement ne change pas (Streamlit garde les anciens modules en mémoire).
+
+**Limites connues**
+- Si `plats.csv` change en cours de semaine, le menu tiré avec la graine peut changer.
+- Un échange de jours non sauvegardé est perdu au F5.
+- Pas de suppression de menu dans l'app : à la main dans le CSV, 5 lignes par menu.
+- Une seule sauvegarde par semaine : pas d'historique des essais.
+- Le notebook `02_test_generateur.ipynb` est maintenant en partie redondant avec les tests.
+
+**Suite**
+- Accompagnement salade (automatique si les deux légumes valent `aucun`, case facultative sinon).
+- Autres options de modification du menu (changer un plat, un élément), puis placement définitif du bouton « Sauvegarder ».
+- `supprimer_menu()` et page d'historique.
+- Mettre à jour le notebook et la docstring de `generer_semaine()`.

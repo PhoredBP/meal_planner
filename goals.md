@@ -42,6 +42,12 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 - [x] Varier les plats: plusieurs viandes, poissons et légumineuses (plat végétarien)
 - [x] Tests automatiques du générateur (pytest): 2 vegetariens, 1 volaille, 1 mer et 1 viande rouge
 - [x] Dans le generateur configurer les plats rapides sont les plats de prep <= 15min prep.
+- [x] Sauvegarder les menus comme des copies figées (un menu par utilisateur et par semaine)
+- [x] Sauvegarder le menu final, après les échanges de jours (bouton « Sauvegarder ce menu »)
+- [ ] Bouton « Sauvegarder » à côté de « Générer un nouveau menu », une fois toutes les options de modification en place
+- [ ] Autosauvagarde du menu generé par le graine
+- [ ] `supprimer_menu(utilisateur, annee_iso, semaine)` et bouton de suppression dans l'historique
+- [ ] Page d'historique des menus
 - [ ] Plats à base + garnitures (ex. risotto) : table de garnitures, protéine modifiable par la personne
 - [ ] Suggérer un accompagnement (salade composée) quand un plat n'a pas de légume (`legume_principal = aucun & legume_secondaire = aucun`), à partir d'une table `accompagnements.csv`
 - [ ] Colonne `peut_cuire_en_autonomie` ou `preparer_a_l'avance` 

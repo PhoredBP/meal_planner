@@ -62,5 +62,7 @@ def barre_utilisateur():
         if st.button("Se déconnecter"):
             st.session_state["connecte"] = False
             st.session_state["nom"] = ""
+            st.session_state.pop("menu_semaine", None)
+            st.session_state.pop("semaine_du_menu", None)
             st.rerun()
         st.divider()
