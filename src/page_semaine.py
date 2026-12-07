@@ -13,6 +13,7 @@ def afficher_menu_semaine():
         
     aujourdhui = datetime.date.today()
     saison = saison_du_jour(aujourdhui)
+    recettes = charger_recettes()
     numero_semaine = aujourdhui.isocalendar().week
     st.title(f"Menu pour la semaine {numero_semaine}")
     st.subheader(aujourdhui.strftime("%d/%m/%Y"))
@@ -20,7 +21,7 @@ def afficher_menu_semaine():
     # On garde le menu en mémoire: sinon il serait régénéré à chaque clic dans l'app.
     if st.button("Générer un nouveau menu") or "menu_semaine" not in st.session_state:
         try:
-            st.session_state["menu_semaine"] = generer_semaine(recettes, nb_jours=len(JOURS))
+            st.session_state["menu_semaine"] = generer_semaine(recettes, nb_jours=len(JOURS), saison=saison)
         except ValueError as erreur:
             st.error(str(erreur))
             st.stop()
