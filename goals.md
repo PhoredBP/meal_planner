@@ -44,12 +44,12 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 - [x] Dans le generateur configurer les plats rapides sont les plats de prep <= 15min prep.
 - [x] Sauvegarder les menus comme des copies figées (un menu par utilisateur et par semaine)
 - [x] Sauvegarder le menu final, après les échanges de jours (bouton « Sauvegarder ce menu »)
-- [ ] Bouton « Sauvegarder » à côté de « Générer un nouveau menu », une fois toutes les options de modification en place
-- [ ] Autosauvagarde du menu generé par le graine
+- [x] Bouton « Sauvegarder » à côté de « Générer un nouveau menu », une fois toutes les options de modification en place
+- [x] Autosauvagarde du menu generé par le graine
 - [ ] `supprimer_menu(utilisateur, annee_iso, semaine)` et bouton de suppression dans l'historique
-- [ ] Page d'historique des menus
+- [x] Page d'historique des menus
 - [ ] Plats à base + garnitures (ex. risotto) : table de garnitures, protéine modifiable par la personne
-- [ ] Suggérer un accompagnement (salade composée) quand un plat n'a pas de légume (`legume_principal = aucun & legume_secondaire = aucun`), à partir d'une table `accompagnements.csv`
+- [x] Option pour ajouter une salade composée dans un plat
 - [ ] Colonne `peut_cuire_en_autonomie` ou `preparer_a_l'avance` 
 - [ ] Substituables: changer l'accompagnement d'un plat (riz, légumineuses...) ou les légumes
 - [ ] Menu scrollable (à préciser)
@@ -57,9 +57,9 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 
 
 ### Phase 4: Sauvegarde et historique
-- [ ] Sauvegarder les menus comme des copies figées (copier les éléments, ne pas seulement référencer)
-- [ ] Sauvegarder le menu final, après les échanges de jours (aujourd'hui, les échanges sont perdus quand on régénère)
-- [ ] Page d'historique des menus
+- [x] Sauvegarder les menus comme des copies figées (copier les éléments, ne pas seulement référencer)
+- [x] Sauvegarder le menu final, après les échanges de jours (aujourd'hui, les échanges sont perdus quand on régénère)
+- [x] Page d'historique des menus
 - [ ] Favoris: recettes et menus sauvegardés
 - [ ] Explorer: recettes filtrées par végétarien / viande / poisson
 
@@ -72,7 +72,7 @@ Une app qui génère un menu de la semaine en combinant des plats, et qui affich
 - [ ] Statistiques mensuelles sous forme d'agrégations SQL (dont la nutrition)
 
 ### Phase 6: Finitions
-- [ ] Ciquals 2025 téléchargée
+- [x] Ciquals 2025 téléchargée
 - [ ] Remplir l'accueil (Menu, Aperçu mensuel, Explorer... etc.)
 - [ ] Profil utilisateur
 - [ ] Mots de passe hachés (bcrypt), à faire avant tout déploiement

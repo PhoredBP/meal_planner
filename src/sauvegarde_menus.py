@@ -48,3 +48,17 @@ def sauvegarder_menu(utilisateur, annee_iso, semaine, menu, chemin=CHEMIN_MENUS)
         autres = tout[~_masque_menu(tout, utilisateur, annee_iso, semaine)]
         nouveau = pd.concat([autres, nouveau], ignore_index=True)
     nouveau.to_csv(chemin, index=False)
+
+# %% Lister les menus sauvegardés d'un utilisateur
+def lister_menus(utilisateur, chemin=CHEMIN_MENUS):
+    """Renvoie un DataFrame (annee_iso, semaine), de la semaine la plus récente à la plus ancienne."""
+    tout = _lire_tout(chemin)
+    if tout is None:
+        return pd.DataFrame(columns=["annee_iso", "semaine"])
+    a_moi = tout[tout["utilisateur"] == utilisateur]
+    return (
+        a_moi[["annee_iso", "semaine"]]
+        .drop_duplicates()
+        .sort_values(["annee_iso", "semaine"], ascending=False)
+        .reset_index(drop=True)
+    )

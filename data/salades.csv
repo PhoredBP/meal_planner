@@ -1,0 +1,4 @@
+id,nom,produit_principal,produit_secondaire,garniture_1,garniture_2,garniture_3
+1,Salade d'endives noix et roquefort,endive,aucun,noix,roquefort,aucun
+2,Salade de betteraves et orange,betterave,orange,aucun,aucun,aucun
+3,Salade de chou rouge et céleri branche,chou rouge,aucun,oignon rouge,graines de courge,aucun

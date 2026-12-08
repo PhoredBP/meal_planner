@@ -45,8 +45,9 @@ meal_planner/
 │   ├── page_favoris.py         # page vide pour l'instant
 │   ├── generateur_semaine.py   # logique de génération du menu
 │   ├── saisons.py              # saison du jour et filtre de saison
+│   ├── salades.py              # 
 │   └── sauvegarde_menus.py     # sauvegarde et chargement des menus
-├── tests/                      # tests pytest (générateur, saisons, sauvegarde)
+├── tests/                      # tests pytest (générateur, saisons, sauvegarde, salades)
 ├── notebooks/                  # nettoyage et exploration des données
 └── data/                       # CSV (accounts.csv et menus_sauvegardes.csv ne sont pas versionnés)
 ```

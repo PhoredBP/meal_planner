@@ -6,7 +6,6 @@ from src.saisons import charger_saisons
 
 NB_TIRAGES = 200  # le tirage est aléatoire : un seul menu ne prouve rien, on en tire beaucoup
 
-
 # %% Outils de test
 def _faire_plats(extra=()):
     """Petit catalogue fictif. Chaque ligne = (nom, type_proteine, temps_prep_min, legume_principal).

@@ -31,14 +31,15 @@ def charger_saisons():
     return pd.concat([legumes, fruits]).set_index("produit")
 
 # %% Plats de saison
-def filtrer_de_saison(recettes, saison):
-    """Garde les plats dont tous les légumes (principal et secondaire) sont de saison.
-    Un plat sans légume ('aucun') est de saison toute l'année."""
+def filtrer_de_saison(recettes, saison, colonnes=("legume_principal", "legume_secondaire")):
+    """Garde les lignes dont tous les produits des `colonnes` sont de saison.
+    Par défaut, ce sont les légumes d'un plat. Un 'aucun' est de saison toute l'année."""
     table = charger_saisons()
     if saison not in table.columns:
         raise ValueError(f"Saison inconnue : {saison}")
 
-    colonnes = ["legume_principal", "legume_secondaire"]
+    colonnes = list(colonnes)
+
     # stack() ignore les cellules vides ; on signale les noms absents des tables de saisons
     produits = set(recettes[colonnes].stack()) - {"aucun"}
     inconnus = produits - set(table.index)

@@ -5,65 +5,69 @@ import streamlit as st
 from src.generateur_semaine import charger_recettes, generer_semaine
 from src.saisons import saison_du_jour
 from src.sauvegarde_menus import charger_menu, sauvegarder_menu
+from src.salades import (ajouter_salade_au_jour, charger_salades, retirer_salade_au_jour, salades_de_saison,)
+from src.affichage_menu import JOURS, afficher_menu
 
-JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"]
+def _tirer_menu(recettes, saison, graine=None):
+    """Plats de la semaine, avec une colonne 'salade' vide (on l'ajoute à la main)."""
+    menu = generer_semaine(recettes, nb_jours=len(JOURS), saison=saison, graine=graine)
+    menu["salade"] = None
+    return menu
 
 
 # %% Page: Menu de la semaine
 def afficher_menu_semaine():
-        
     aujourdhui = datetime.date.today()
     saison = saison_du_jour(aujourdhui)
     recettes = charger_recettes()
     annee_iso, numero_semaine, _ = aujourdhui.isocalendar()
     cle_semaine = (annee_iso, numero_semaine)
+    utilisateur = st.session_state["nom"]
     st.title(f"Menu pour la semaine {numero_semaine}")
     st.subheader(aujourdhui.strftime("%d/%m/%Y"))
 
-    # On garde le menu en mémoire: sinon il serait régénéré à chaque clic dans l'app.
-    utilisateur = st.session_state["nom"]
-    bouton = st.button("Générer un nouveau menu")
+    # %% Chargement: menu en mémoire, sinon menu sauvegardé, sinon graine de la semaine
     menu_en_memoire = (
         "menu_semaine" in st.session_state
         and st.session_state.get("semaine_du_menu") == cle_semaine
     )
-
-    try:
-        if bouton:
-            # Tirage libre : un menu vraiment nouveau
-            st.session_state["menu_semaine"] = generer_semaine(
-                recettes, nb_jours=len(JOURS), saison=saison
-            )
-            st.session_state["semaine_du_menu"] = cle_semaine
-        elif not menu_en_memoire:
-            # Premier affichage : menu sauvegardé s'il existe, sinon graine de la semaine
+    if not menu_en_memoire:
+        try:
             menu_sauvegarde = charger_menu(utilisateur, annee_iso, numero_semaine)
             if menu_sauvegarde is not None:
                 st.session_state["menu_semaine"] = menu_sauvegarde
             else:
-                st.session_state["menu_semaine"] = generer_semaine(
-                    recettes,
-                    nb_jours=len(JOURS),
-                    saison=saison,
-                    graine=annee_iso * 100 + numero_semaine,
+                st.session_state["menu_semaine"] = _tirer_menu(
+                    recettes, saison, graine=annee_iso * 100 + numero_semaine
                 )
             st.session_state["semaine_du_menu"] = cle_semaine
-    except ValueError as erreur:
-        st.error(str(erreur))
-        st.stop()
+        except ValueError as erreur:
+            st.error(str(erreur))
+            st.stop()
 
     menu = st.session_state["menu_semaine"]
-        
-    if st.button("Sauvegarder ce menu"):
-        sauvegarder_menu(utilisateur, annee_iso, numero_semaine, menu)
-        st.success("Menu sauvegardé.")
+    if "salade" not in menu.columns:  # menu sauvegardé avant l'ajout des salades
+        menu["salade"] = None
 
-# %% Échange de deux jours
+    # %% Affichage: une ligne par jour
+    afficher_menu(menu)
+
+    # %% Modifier le menu
+    st.divider()
+    st.subheader("Modifier le menu")
+
+    if st.button("Générer un nouveau menu"):
+        try:
+            st.session_state["menu_semaine"] = _tirer_menu(recettes, saison)
+        except ValueError as erreur:
+            st.error(str(erreur))
+            st.stop()
+        st.rerun()
+
     with st.expander("Échanger deux jours"):
         col_a, col_b, col_bouton = st.columns([2, 2, 1])
         jour_a = col_a.selectbox("Jour A", JOURS, index=0, key="echange_jour_a")
         jour_b = col_b.selectbox("Jour B", JOURS, index=1, key="echange_jour_b")
-        # Le bouton est aligné avec les deux listes grâce à ce petit espace vide
         col_bouton.write("")
         if col_bouton.button("Échanger"):
             if jour_a == jour_b:
@@ -72,18 +76,27 @@ def afficher_menu_semaine():
                 ordre = list(range(len(menu)))
                 i, j = JOURS.index(jour_a), JOURS.index(jour_b)
                 ordre[i], ordre[j] = ordre[j], ordre[i]
-                menu = menu.iloc[ordre].reset_index(drop=True)
-                st.session_state["menu_semaine"] = menu
+                st.session_state["menu_semaine"] = menu.iloc[ordre].reset_index(drop=True)
+                st.rerun()
 
-    # %% Affichage: une ligne par jour
-    for jour, (_, recette) in zip(JOURS, menu.iterrows()):
-        with st.container(border=True):
-            col_jour, col_plat, col_details = st.columns([1, 3, 3])
-            col_jour.markdown(f"**{jour}**")
-            col_plat.write(recette["nom"])
-            # On ignore les cases vides (ex: la carbonara n'a pas de légume séparé)
-            composants = [
-                recette[colonne]
-                for colonne in ["proteine_principale", "feculent_principal", "legume_principal"]
-                if pd.notna(recette[colonne]) and recette[colonne] != "aucun"            ]
-            col_details.caption(" + ".join(composants))
+    with st.expander("Ajouter une salade"):
+        col_jour_salade, col_ajout, col_retrait = st.columns([2, 1, 1])
+        jour_salade = col_jour_salade.selectbox("Jour", JOURS, key="salade_jour")
+        position = JOURS.index(jour_salade)
+        col_ajout.write("")
+        col_retrait.write("")
+        if col_ajout.button("Ajouter / changer"):
+            try:
+                salades = salades_de_saison(charger_salades(), saison)
+                st.session_state["menu_semaine"] = ajouter_salade_au_jour(menu, position, salades)
+                st.rerun()
+            except ValueError as erreur:
+                st.warning(str(erreur))
+        if col_retrait.button("Retirer"):
+            st.session_state["menu_semaine"] = retirer_salade_au_jour(menu, position)
+            st.rerun()
+
+    st.divider()
+    if st.button("Sauvegarder ce menu"):
+        sauvegarder_menu(utilisateur, annee_iso, numero_semaine, menu)
+        st.success("Menu sauvegardé.")

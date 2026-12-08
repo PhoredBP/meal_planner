@@ -13,6 +13,7 @@ celeri rave,True,False,True,True
 cepe,False,True,True,False
 champignon,True,True,True,True
 chou,True,False,True,True
+chou rouge,False,False,True,True
 chou kale,True,False,True,True
 chou-fleur,True,False,True,True
 choux de bruxelle,True,False,True,True

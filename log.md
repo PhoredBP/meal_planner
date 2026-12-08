@@ -144,8 +144,33 @@ Notes brutes, entrée la plus récente en bas. Chaque entrée: ce que j'ai fait,
 - Une seule sauvegarde par semaine : pas d'historique des essais.
 - Le notebook `02_test_generateur.ipynb` est maintenant en partie redondant avec les tests.
 
+## 2026-12-08
+
+**Fait**
+- `data/salades.csv` (3 salades d'exemple : 2 produits de saison + 3 garnitures). « chou rouge » ajouté à `legumes_saison.csv`.
+- `src/salades.py` : `charger_salades`, `salades_de_saison`, `ajouter_salade_au_jour`, `retirer_salade_au_jour`, et `ajouter_salades` (règle automatique, gardée mais plus utilisée).
+- `filtrer_de_saison` accepte un paramètre `colonnes` (valeur par défaut inchangée pour les plats).
+- Page « Menu de la semaine » : section « Modifier le menu » en bas (Générer un nouveau menu, Échanger deux jours, Ajouter une salade), puis « Sauvegarder ce menu » à la fin.
+- Notebook `02_test_generateur.ipynb` : test de la règle automatique des salades sur 1000 menus d'hiver. Nombre de salades par menu : 0 (87), 1 (292), 2 (397), 3 (200), 4 (24). Moyenne d'environ 1,8 : raison de plus pour garder les salades manuelles.
+- `lister_menus()` dans `src/sauvegarde_menus.py`.
+- Nouvelle page « Historique » : année, puis mois, puis semaine cliquable qui ouvre le menu sauvegardé. Nouveaux fichiers `src/historique.py` (logique), `src/page_historique.py` et `src/affichage_menu.py` (affichage du menu partagé avec la page de la semaine).
+- Nouveaux tests : `test_salades.py` et `test_historique.py`. Tous les tests passent.
+
+**Décisions**
+- Salade 100 % manuelle : la règle automatique ne sait pas qu'une carbonara appelle une salade et qu'un curry ou des nouilles se mangent autrement. Si certains plats doivent toujours en avoir une, ce sera une colonne `salade_auto` dans `plats.csv`.
+- Salade : nom affiché + 2 produits qui décident la saison + 3 garnitures libres. Les sauces et les détails vont dans les recettes.
+- Fichier nommé `salades.csv` pour permettre `soupes.csv` ou `entrees.csv` ensuite.
+- Après chaque modification du menu : `st.session_state` puis `st.rerun()`.
+- L'historique est une page à part : l'Aperçu mensuel garde les statistiques. Une semaine ISO est rangée dans le mois de son jeudi.
+
+**Limites connues**
+- Un menu sauvegardé avant les salades n'a pas la colonne `salade` (gérée à l'affichage).
+- `ajouter_salades` (automatique) n'est plus utilisée dans la page.
+- Un échange ou une salade non sauvegardés sont perdus au F5. Pas de suppression de menu dans l'app.
+
 **Suite**
-- Accompagnement salade (automatique si les deux légumes valent `aucun`, case facultative sinon).
-- Autres options de modification du menu (changer un plat, un élément), puis placement définitif du bouton « Sauvegarder ».
-- `supprimer_menu()` et page d'historique.
-- Mettre à jour le notebook et la docstring de `generer_semaine()`.
+- Cœur sur les menus (favoris qui restent après F5), puis page Favoris.
+- Bouton « Utiliser ce menu pour la semaine actuelle » dans l'historique (remplace le menu de la semaine et le sauvegarde).
+- Barre de recherche : « quand ai-je mangé du saumon pour la dernière fois ? ».
+- « Changer » un élément du menu (protéine, légume, féculent), avec choix de design à faire d'abord.
+- Salades d'été, `salade_auto`, `supprimer_menu`, statistiques dans l'Aperçu mensuel.
