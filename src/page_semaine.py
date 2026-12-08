@@ -8,12 +8,12 @@ from src.sauvegarde_menus import charger_menu, sauvegarder_menu
 from src.salades import (ajouter_salade_au_jour, charger_salades, retirer_salade_au_jour, salades_de_saison,)
 from src.affichage_menu import JOURS, afficher_menu
 
+# %% Chargement : menu en mémoire, sinon sauvegardé, sinon graine (sauvegardée aussitôt)
 def _tirer_menu(recettes, saison, graine=None):
     """Plats de la semaine, avec une colonne 'salade' vide (on l'ajoute à la main)."""
     menu = generer_semaine(recettes, nb_jours=len(JOURS), saison=saison, graine=graine)
     menu["salade"] = None
     return menu
-
 
 # %% Page: Menu de la semaine
 def afficher_menu_semaine():
@@ -37,10 +37,12 @@ def afficher_menu_semaine():
             if menu_sauvegarde is not None:
                 st.session_state["menu_semaine"] = menu_sauvegarde
             else:
-                st.session_state["menu_semaine"] = _tirer_menu(
+                nouveau_menu = _tirer_menu(
                     recettes, saison, graine=annee_iso * 100 + numero_semaine
                 )
-            st.session_state["semaine_du_menu"] = cle_semaine
+                # Menu de base gardé dès sa création : il apparaît dans l'historique
+                sauvegarder_menu(utilisateur, annee_iso, numero_semaine, nouveau_menu)
+                st.session_state["menu_semaine"] = nouveau_menu
         except ValueError as erreur:
             st.error(str(erreur))
             st.stop()

@@ -16,15 +16,19 @@ exiger_connexion()
 barre_utilisateur()
 
 # %% Barre latérale: menu de navigation.
+PAGES = ["Accueil", "Menu de la semaine", "Aperçu mensuel", "Historique", "Explorer", "Favoris"]
+
 with st.sidebar:
+    # Page demandée par un lien (ex. un favori), utilisée une seule fois
+    destination = st.session_state.pop("aller_a_page", None)
     page_choisie = option_menu(
         menu_title="Menu principal",
-        options=["Accueil", "Menu de la semaine", "Aperçu mensuel", "Historique", "Explorer", "Favoris"],
+        options=PAGES,
         icons=["house", "calendar", "bar-chart", "clock-history", "search", "heart"],
-        default_index=0
+        default_index=0,
+        manual_select=PAGES.index(destination) if destination else None,
+        key="menu_principal",
     )
-    icone, nom_saison = AFFICHAGE_SAISON[saison_du_jour()]
-    st.markdown(f"### {icone} {nom_saison}")
 
 # %% Affichage de la page choisie
 if page_choisie == "Accueil":
