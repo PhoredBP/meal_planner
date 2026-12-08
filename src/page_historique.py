@@ -1,8 +1,9 @@
 import streamlit as st
+import datetime
 
 from src.affichage_menu import afficher_menu
 from src.historique import MOIS, dates_de_la_semaine, grouper_par_annee_et_mois
-from src.sauvegarde_menus import charger_menu, lister_menus
+from src.sauvegarde_menus import charger_menu, lister_menus, sauvegarder_menu
 from src.favoris import ajouter_favori, est_favori, retirer_favori
 
 # %% Favoris : ajouter ou retirer le cœur d'un menu
@@ -13,7 +14,14 @@ def _basculer_favori(utilisateur, annee, semaine):
     else:
         ajouter_favori(utilisateur, annee, semaine)
 
-# %% Page: Historique des menus
+# %% Réutilisation : copier un ancien menu sur la semaine actuelle
+def _utiliser_menu(utilisateur, annee, semaine, menu):
+    sauvegarder_menu(utilisateur, annee, semaine, menu)  # écrase le menu de la semaine actuelle
+    # Remplace aussi le menu en mémoire, sinon l'ancien resterait affiché
+    st.session_state["menu_semaine"] = menu.copy()
+    st.session_state["semaine_du_menu"] = (annee, semaine)
+    st.session_state["menu_reutilise"] = True  # pour le message de confirmation
+    
 # %% Page: Historique des menus
 def afficher_historique():
     st.title("Historique des menus")
@@ -65,3 +73,22 @@ def afficher_historique():
         args=(utilisateur, annee_choisie, semaine_choisie),
     )    
     afficher_menu(menu)
+
+    # Bouton de réutilisation, masqué pour la semaine actuelle
+    annee_actuelle, semaine_actuelle, _ = datetime.date.today().isocalendar()
+    if (annee_choisie, semaine_choisie) == (annee_actuelle, semaine_actuelle):
+        return
+
+    # Confirmation avant d'écraser
+    with st.popover("Utiliser ce menu pour la semaine actuelle"):
+        st.write(f"Le menu de la semaine {semaine_actuelle} sera remplacé et sauvegardé.")
+        if est_favori(utilisateur, annee_actuelle, semaine_actuelle):
+            st.warning("La semaine actuelle est en favori : le cœur désignera le nouveau menu.")
+        st.button(
+            "Confirmer",
+            on_click=_utiliser_menu,
+            args=(utilisateur, annee_actuelle, semaine_actuelle, menu),
+        )
+
+    if st.session_state.pop("menu_reutilise", False):
+        st.success("Menu copié sur la semaine actuelle.")
