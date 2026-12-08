@@ -2,6 +2,7 @@
 data/raw/
 data/accounts.csv
 data/menus_sauvegardes.csv
+data/menus_favoris.csv
 # Environnement virtuel Python
 venv*/
 .venv/
