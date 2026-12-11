@@ -1,6 +1,8 @@
 import pandas as pd
 import streamlit as st
 
+from src.modification_menu import element_du_jour
+
 JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"]
 
 
@@ -11,11 +13,15 @@ def afficher_menu(menu):
             col_jour, col_plat, col_details = st.columns([1, 3, 3])
             col_jour.markdown(f"**{jour}**")
             col_plat.write(recette["nom"])
+            
+            # Le féculent affiché est celui choisi pour ce jour, sinon celui du plat
             composants = [
-                recette[colonne]
-                for colonne in ["proteine_principale", "feculent_principal", "legume_principal"]
-                if pd.notna(recette[colonne]) and recette[colonne] != "aucun"
+                recette["proteine_principale"],
+                element_du_jour(recette, "feculent"),
+                recette["legume_principal"],
             ]
+            composants = [c for c in composants if pd.notna(c) and c != "aucun"]
+            
             # .get : un ancien menu sauvegardé peut ne pas avoir la colonne salade
             if pd.notna(recette.get("salade")):
                 composants.append(f"salade : {recette['salade']}")

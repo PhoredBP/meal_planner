@@ -7,6 +7,8 @@ from src.saisons import saison_du_jour
 from src.sauvegarde_menus import charger_menu, sauvegarder_menu
 from src.salades import (ajouter_salade_au_jour, charger_salades, retirer_salade_au_jour, salades_de_saison,)
 from src.affichage_menu import JOURS, afficher_menu
+from src.modification_menu import changer_element, retablir_element
+from src.produits import categories, produits_de_categorie
 
 # %% Chargement : menu en mémoire, sinon sauvegardé, sinon graine (sauvegardée aussitôt)
 def _tirer_menu(recettes, saison, graine=None):
@@ -43,6 +45,8 @@ def afficher_menu_semaine():
                 # Menu de base gardé dès sa création : il apparaît dans l'historique
                 sauvegarder_menu(utilisateur, annee_iso, numero_semaine, nouveau_menu)
                 st.session_state["menu_semaine"] = nouveau_menu
+            # Mémoriser la semaine : sans cette ligne, le brouillon est écrasé à chaque clic
+            st.session_state["semaine_du_menu"] = cle_semaine
         except ValueError as erreur:
             st.error(str(erreur))
             st.stop()
@@ -50,6 +54,7 @@ def afficher_menu_semaine():
     menu = st.session_state["menu_semaine"]
     if "salade" not in menu.columns:  # menu sauvegardé avant l'ajout des salades
         menu["salade"] = None
+
 
     # %% Affichage: une ligne par jour
     afficher_menu(menu)
@@ -96,6 +101,26 @@ def afficher_menu_semaine():
                 st.warning(str(erreur))
         if col_retrait.button("Retirer"):
             st.session_state["menu_semaine"] = retirer_salade_au_jour(menu, position)
+            st.rerun()
+
+    # %% Changer un élément d'un jour (pour l'instant : le féculent)
+    with st.expander("Changer un élément"):
+        element = "feculent"
+        col_jour, col_categorie, col_produit = st.columns(3)
+        jour_change = col_jour.selectbox("Jour", JOURS, key="changer_jour")
+        categorie = col_categorie.selectbox("Catégorie", categories(element), key="changer_categorie")
+        # La clé contient la catégorie : la liste des produits se remet à zéro quand elle change
+        produit = col_produit.selectbox(
+            "Produit", produits_de_categorie(element, categorie), key=f"changer_produit_{categorie}"
+        )
+        position_jour = JOURS.index(jour_change)
+
+        col_appliquer, col_retablir = st.columns(2)
+        if col_appliquer.button("Appliquer"):
+            st.session_state["menu_semaine"] = changer_element(menu, position_jour, element, produit)
+            st.rerun()
+        if col_retablir.button("Revenir à l'original"):
+            st.session_state["menu_semaine"] = retablir_element(menu, position_jour, element)
             st.rerun()
 
     st.divider()
