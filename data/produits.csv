@@ -1,0 +1,139 @@
+element,categorie,produit
+feculent,aucun,aucun
+feculent,pates,pates
+feculent,pates,spaghetti
+feculent,pates,penne
+feculent,pates,tagliatelle
+feculent,pates,fusilli
+feculent,pates,macaroni
+feculent,pates,coquillettes
+feculent,nouilles,nouilles d'oeuf
+feculent,nouilles,nouilles de riz
+feculent,nouilles,nouilles udon
+feculent,nouilles,nouilles soba
+feculent,riz,riz
+feculent,riz,riz arborio
+feculent,riz,riz basmati
+feculent,riz,riz complet
+feculent,riz,riz rond
+feculent,pomme de terre,pomme de terre
+feculent,pain,pain
+feculent,pain,pain complet
+feculent,cereales,orge perle
+feculent,cereales,quinoa
+feculent,cereales,semoule
+feculent,cereales,couscous
+feculent,cereales,boulgour
+feculent,cereales,polenta
+proteine,boeuf,boeuf
+proteine,boeuf,viande hachee
+proteine,boeuf,steak
+proteine,porc,porc
+proteine,porc,echine
+proteine,porc,chorizo
+proteine,porc,lardons
+proteine,porc,jambon
+proteine,porc,saucisse
+proteine,agneau,agneau
+proteine,volaille,poulet
+proteine,volaille,dinde
+proteine,volaille,canard
+proteine,poisson,saumon
+proteine,poisson,thon
+proteine,poisson,congre
+proteine,poisson,cabillaud
+proteine,poisson,sardine
+proteine,poisson,maquereau
+proteine,crustace,crevette
+proteine,crustace,gambas
+proteine,fromage,feta
+proteine,fromage,parmesan
+proteine,fromage,mozzarella
+proteine,fromage,chevre
+proteine,legumineuse,lentilles
+proteine,legumineuse,pois chiches
+proteine,legumineuse,haricots rouges
+proteine,legumineuse,haricots blancs
+proteine,oeuf,oeuf
+proteine,soja,tofu
+proteine,soja,tempeh
+legume,alliacees,ail
+legume,alliacees,echalote
+legume,alliacees,oignon
+legume,alliacees,poireau
+legume,racines,betterave
+legume,racines,carotte
+legume,racines,celeri rave
+legume,racines,navet
+legume,racines,panais
+legume,racines,patate douce
+legume,racines,pomme de terre
+legume,racines,radis rose
+legume,racines,radis noire
+legume,racines,radis daikon
+legume,racines,rutabaga
+legume,racines,topinambour
+legume,choux,brocoli
+legume,choux,chou
+legume,choux,chou rouge
+legume,choux,chou kale
+legume,choux,chou-fleur
+legume,choux,choux de bruxelle
+legume,feuilles,blette
+legume,feuilles,cresson
+legume,feuilles,endive
+legume,feuilles,epinard
+legume,feuilles,laitue
+legume,feuilles,mache
+legume,feuilles,pissenlit
+legume,feuilles,salade
+legume,legumes_fruits,aubergine
+legume,legumes_fruits,avocat
+legume,legumes_fruits,concombre
+legume,legumes_fruits,courgette
+legume,legumes_fruits,olive
+legume,legumes_fruits,poivron
+legume,legumes_fruits,tomate
+legume,courges,courge
+legume,courges,potimarron
+legume,courges,potiron
+legume,legumineuses_vertes,feve
+legume,legumineuses_vertes,haricot vert
+legume,legumineuses_vertes,petit pois
+legume,champignons,cepe
+legume,champignons,champignon
+legume,champignons,morille
+legume,tiges,artichaut
+legume,tiges,asperge
+legume,tiges,celeri
+legume,tiges,fenouil
+legume,herbes,persil
+legume,aucun,aucun
+fruit,agrumes,citron
+fruit,agrumes,citron vert
+fruit,agrumes,clementine
+fruit,agrumes,mandarine
+fruit,agrumes,orange
+fruit,agrumes,pomelo
+fruit,fruits_rouges,cassis
+fruit,fruits_rouges,fraise
+fruit,fruits_rouges,framboise
+fruit,fruits_rouges,groseille
+fruit,fruits_rouges,mure
+fruit,fruits_rouges,myrtille
+fruit,fruits_a_noyau,abricot
+fruit,fruits_a_noyau,cerise
+fruit,fruits_a_noyau,mirabelle
+fruit,fruits_a_noyau,nectarine
+fruit,fruits_a_noyau,peche
+fruit,fruits_a_noyau,prune
+fruit,fruits_a_pepins,poire
+fruit,fruits_a_pepins,pomme
+fruit,melons,melon
+fruit,melons,pasteque
+fruit,exotiques,kiwi
+fruit,exotiques,mangue
+fruit,autres,figue
+fruit,autres,grenade
+fruit,autres,raisin
+fruit,autres,rhubarbe

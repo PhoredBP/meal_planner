@@ -2,10 +2,13 @@ import pandas as pd
 
 # %% Éléments modifiables : nom -> (colonne d'origine, colonne du remplacement)
 # Pour étendre (protéine, légume...), il suffira d'ajouter une ligne ici.
+# %% Éléments modifiables : nom -> (colonne d'origine, colonne du remplacement)
 ELEMENTS = {
+    "proteine": ("proteine_principale", "proteine_choisie"),
     "feculent": ("feculent_principal", "feculent_choisi"),
+    "legume_principal": ("legume_principal", "legume_principal_choisi"),
+    "legume_secondaire": ("legume_secondaire", "legume_secondaire_choisi"),
 }
-
 
 # %% Nettoyer la saisie : espaces en trop et minuscules
 def _nettoyer(valeur):
