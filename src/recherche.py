@@ -3,10 +3,9 @@ import unicodedata
 import pandas as pd
 
 from src.sauvegarde_menus import CHEMIN_MENUS, charger_menu, lister_menus
+from src.modification_menu import ELEMENTS, element_du_jour
 
-COLONNES_RECHERCHE = ["nom", "proteine_principale", "type_proteine", "feculent_principal",
-                      "legume_principal", "legume_secondaire", "salade"]
-
+COLONNES_RECHERCHE = ["nom", "type_proteine", "salade"]
 
 # %% Texte comparable : sans majuscules ni accents
 def normaliser(texte):
@@ -19,10 +18,10 @@ def normaliser(texte):
 def _correspond(plat, terme):
     if terme == "vegetarien":
         return str(plat.get("est_vegetarien")).lower() in ("true", "1", "1.0", "oui")
-        # Ignorer les cases vides
-    return any(terme in normaliser(plat[colonne])
-               for colonne in COLONNES_RECHERCHE
-               if pd.notna(plat.get(colonne)))
+    # Le texte cherché : nom, salade, type de protéine, et les éléments tels que mangés
+    textes = [plat.get(colonne) for colonne in COLONNES_RECHERCHE]
+    textes += [element_du_jour(plat, element) for element in ELEMENTS]
+    return any(terme in normaliser(texte) for texte in textes if pd.notna(texte))
 
 
 # %% Recherche dans les menus passés et celui de la semaine

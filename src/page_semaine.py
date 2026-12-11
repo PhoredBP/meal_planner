@@ -17,6 +17,8 @@ def _tirer_menu(recettes, saison, graine=None):
     menu["salade"] = None
     return menu
 
+
+
 # %% Page: Menu de la semaine
 def afficher_menu_semaine():
     aujourdhui = datetime.date.today()
@@ -103,15 +105,30 @@ def afficher_menu_semaine():
             st.session_state["menu_semaine"] = retirer_salade_au_jour(menu, position)
             st.rerun()
 
-    # %% Changer un élément d'un jour (pour l'instant : le féculent)
+
+        # %% Éléments qu'on peut changer : nom affiché -> (élément, types de produits proposés)
+    ELEMENTS_CHANGEABLES = {
+        "Protéine": ("proteine", ["proteine"]),
+        "Féculent": ("feculent", ["feculent"]),
+        "Légume principal": ("legume_principal", ["legume", "fruit"]),
+        "Légume secondaire": ("legume_secondaire", ["legume", "fruit"]),
+    }
+
+    # %% Changer un élément d'un jour
     with st.expander("Changer un élément"):
-        element = "feculent"
-        col_jour, col_categorie, col_produit = st.columns(3)
+        col_jour, col_element = st.columns(2)
         jour_change = col_jour.selectbox("Jour", JOURS, key="changer_jour")
-        categorie = col_categorie.selectbox("Catégorie", categories(element), key="changer_categorie")
-        # La clé contient la catégorie : la liste des produits se remet à zéro quand elle change
+        nom_element = col_element.selectbox("Élément", list(ELEMENTS_CHANGEABLES), key="changer_element")
+        element, types_produits = ELEMENTS_CHANGEABLES[nom_element]
+
+        col_categorie, col_produit = st.columns(2)
+        # Les clés contiennent l'élément et la catégorie : les listes se remettent à zéro quand ils changent
+        categorie = col_categorie.selectbox(
+            "Catégorie", categories(types_produits), key=f"changer_categorie_{element}"
+        )
         produit = col_produit.selectbox(
-            "Produit", produits_de_categorie(element, categorie), key=f"changer_produit_{categorie}"
+            "Produit", produits_de_categorie(types_produits, categorie),
+            key=f"changer_produit_{element}_{categorie}",
         )
         position_jour = JOURS.index(jour_change)
 

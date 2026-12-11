@@ -14,14 +14,13 @@ def afficher_menu(menu):
             col_jour.markdown(f"**{jour}**")
             col_plat.write(recette["nom"])
             
-            # Le féculent affiché est celui choisi pour ce jour, sinon celui du plat
+            # Chaque élément affiché est celui choisi pour ce jour, sinon celui du plat
             composants = [
-                recette["proteine_principale"],
-                element_du_jour(recette, "feculent"),
-                recette["legume_principal"],
+                element_du_jour(recette, element)
+                for element in ("proteine", "feculent", "legume_principal", "legume_secondaire")
             ]
             composants = [c for c in composants if pd.notna(c) and c != "aucun"]
-            
+
             # .get : un ancien menu sauvegardé peut ne pas avoir la colonne salade
             if pd.notna(recette.get("salade")):
                 composants.append(f"salade : {recette['salade']}")
