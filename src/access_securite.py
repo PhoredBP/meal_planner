@@ -11,17 +11,20 @@ def initialiser_session():
 
 
 # %% Vérification des identifiants
-def charger_comptes():
-    return pd.read_csv("data/accounts.csv", dtype=str)
+def charger_comptes(chemin="data/accounts.csv"):
+    return pd.read_csv(chemin, dtype=str)
 
 
-def authentifier(nom_saisi, mdp_saisi):
-    comptes = charger_comptes()
-    utilisateur_valide = comptes[
-        (comptes["nom"].str.strip() == nom_saisi.strip())
-        & (comptes["mot_de_passe"] == mdp_saisi)
+def authentifier(nom_saisi, mdp_saisi, chemin="data/accounts.csv"):
+    """Renvoie le nom du compte (tel qu'écrit dans le fichier) ou None.
+    Comparaison exacte : majuscules et espaces comptent."""
+    comptes = charger_comptes(chemin)
+    valide = comptes[
+        (comptes["nom"] == nom_saisi) & (comptes["mot_de_passe"] == mdp_saisi)
     ]
-    return not utilisateur_valide.empty
+    if valide.empty:
+        return None
+    return valide.iloc[0]["nom"]
 
 
 def mot_de_passe_valide(mot_de_passe):
@@ -43,11 +46,12 @@ def exiger_connexion():
     mdp_saisi = st.text_input("Mot de passe", type="password")
 
     if st.button("Se connecter"):
+        nom_compte = authentifier(nom_saisi, mdp_saisi)  # None si identifiants faux
         if not mot_de_passe_valide(mdp_saisi):
             st.error("Le mot de passe ne peut pas contenir d'espaces.")
-        elif authentifier(nom_saisi, mdp_saisi):
+        elif nom_compte is not None:
             st.session_state["connecte"] = True
-            st.session_state["nom"] = nom_saisi
+            st.session_state["nom"] = nom_compte  # le nom du fichier, pas celui tapé
             st.rerun()
         else:
             st.error("Nom d'utilisateur ou mot de passe incorrect.")
