@@ -168,9 +168,40 @@ Notes brutes, entrée la plus récente en bas. Chaque entrée: ce que j'ai fait,
 - `ajouter_salades` (automatique) n'est plus utilisée dans la page.
 - Un échange ou une salade non sauvegardés sont perdus au F5. Pas de suppression de menu dans l'app.
 
+## 2026-12-11
+
+**Fait**
+- Sauvegarde automatique du menu de base : à la première ouverture de la semaine, si aucun menu n'est sauvegardé, le menu tiré avec la graine est sauvegardé tout de suite et apparaît dans l'historique. « Sauvegarder ce menu » l'écrase ensuite. Ordre de chargement : mémoire, menu sauvegardé, graine.
+- Favoris : `src/favoris.py` (`charger_favoris`, `est_favori`, `ajouter_favori`, `retirer_favori`, `lister_favoris`) et `data/menus_favoris.csv` (colonnes `utilisateur`, `annee_iso`, `semaine`, `date_ajout`, ligne ajoutée au `.gitignore`). Cœur cliquable à côté du titre de la semaine dans l'historique, cœur rouge sur le bouton de la semaine, page Favoris (menus du plus récent au plus ancien, avec les dates et « Ajouté le »). Un clic sur un favori ouvre la semaine dans l'historique.
+- « Utiliser ce menu pour la semaine actuelle » dans l'historique, avec confirmation (Confirmer / Annuler) : le menu est copié, sauvegardé et remplace celui de la semaine. Bouton masqué pour la semaine actuelle, avertissement si cette semaine est en favori.
+- Barre de recherche dans l'historique (`src/recherche.py`) : « dernière fois il y a N semaines », résultat le plus récent visible, les autres dans un volet, semaines futures ignorées, recherche sans accents ni majuscules.
+- `data/produits.csv` (`element`, `categorie`, `produit`) et `src/produits.py` : féculents, protéines, légumes et fruits rangés par catégorie. Les noms de légumes et de fruits sont ceux de `legumes_saison.csv` et `fruits_saison.csv`.
+- « Changer un élément » dans « Modifier le menu » (`src/modification_menu.py`) : protéine, féculent, légume principal et légume secondaire, par jour, avec choix de la catégorie puis du produit. L'original est conservé, le remplacement va dans une colonne `*_choisi`. « Revenir à l'original » agit sur un élément d'un jour. L'affichage montre maintenant aussi le légume secondaire.
+- Connexion corrigée : comparaison exacte du nom (« admin » et « admin␣ » étaient deux utilisateurs), et le nom gardé en session est celui du fichier des comptes.
+- Bugs corrigés : `semaine_du_menu` n'était plus mémorisée, donc chaque clic rechargeait le menu sauvegardé et effaçait le brouillon (échange, salade et changement d'élément touchés) ; `groupes` utilisé avant sa création ; colonne vide relue comme nombre, convertie en texte avant d'y écrire ; confirmation qui restait affichée après « Confirmer » (popover remplacé).
+- 86 tests au vert : favoris, recherche, produits, modification d'un élément et connexion.
+
+**Décisions**
+- Les menus de l'historique et des favoris ne se modifient pas. Seul le menu de la semaine actuelle est modifiable. Réutiliser un menu en fait une copie.
+- Un favori est un lien vers la semaine dans l'historique, sans copie : si la semaine est écrasée, le cœur désigne le nouveau menu (la confirmation le dit). Une copie figée reste possible plus tard.
+- Produits choisis dans des listes par catégorie plutôt qu'en texte libre : une faute de frappe fausserait les statistiques et le lien futur avec Ciqual. Un produit manquant s'ajoute dans `produits.csv`.
+- Le remplacement ne touche pas la colonne d'origine : l'affichage, la recherche et les statistiques lisent la valeur « mangée » (`element_du_jour`). Le nom du plat ne change pas.
+- Confirmation seulement pour les actions qui détruisent quelque chose (réutiliser un menu), pas pour sauvegarder.
+- « Revenir à l'original » reste dans le volet « Changer un élément ».
+- Planifier des semaines à venir : même règle (un menu existant est chargé, sinon graine), saison de la semaine planifiée, section « À venir » dans l'historique.
+
+**Limites connues**
+- La recherche lit encore le nom du plat d'origine : « thon » trouve une salade au thon dont le thon a été remplacé par du poulet.
+- `type_proteine` et `est_vegetarien` ne suivent pas une protéine remplacée : chercher « poisson » ou « vegetarien » utilise le plat d'origine.
+- « Changer un élément » propose tous les éléments pour tous les plats, même une raclette où l'on ne change presque rien.
+- Après « Sauvegarder ce menu », le menu de base est écrasé et ne se retrouve plus.
+- Une semaine où l'application n'est pas ouverte n'a pas de menu. Remplacer le menu d'une semaine en favori fait perdre l'ancienne version.
+- Les données contiennent des essais : semaine 49 générée pour les tests, semaine 50 avec les plats de la 49, et des menus et favoris restés sous l'utilisateur « admin␣ » (avec une espace).
+
 **Suite**
-- Cœur sur les menus (favoris qui restent après F5), puis page Favoris.
-- Bouton « Utiliser ce menu pour la semaine actuelle » dans l'historique (remplace le menu de la semaine et le sauvegarde).
-- Barre de recherche : « quand ai-je mangé du saumon pour la dernière fois ? ».
-- « Changer » un élément du menu (protéine, légume, féculent), avec choix de design à faire d'abord.
-- Salades d'été, `salade_auto`, `supprimer_menu`, statistiques dans l'Aperçu mensuel.
+- Colonne `elements_modifiables` dans `plats.csv` (une raclette ne propose rien à changer).
+- Faire suivre `type_proteine` et `est_vegetarien` à la protéine remplacée, grâce à la catégorie de `produits.csv`.
+- « Annuler mes modifications » (avec confirmation) et « Revenir au menu de base » (régénéré avec la graine).
+- Planifier les semaines à venir.
+- Statistiques dans l'Aperçu mensuel avec les éléments réellement mangés.
+- `supprimer_menu`, recettes favorites, salades d'été, `salade_auto`, valeurs réelles de Paprika dans `plats.csv`.
